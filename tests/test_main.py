@@ -1,9 +1,7 @@
 """Tests for CLI quick-add and argument parsing."""
 
 import pytest
-from pathlib import Path
 from unittest.mock import patch
-from datetime import date
 
 from grunt.main import _parse_args, _quick_add
 from grunt.storage import list_items

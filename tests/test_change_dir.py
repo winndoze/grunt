@@ -2,7 +2,6 @@
 
 import pytest
 from datetime import date
-from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from grunt.app import GruntApp
@@ -231,7 +230,6 @@ async def test_change_dir_updates_subtitle(dir_a, dir_b):
 
 async def test_same_dir_submitted_does_not_change_data_dir(dir_a):
     """Submitting the same directory should be a no-op."""
-    from textual.widgets import Input
     async with make_app(dir_a).run_test(headless=True) as pilot:
         await pilot.pause(0.2)
         original = pilot.app.data_dir

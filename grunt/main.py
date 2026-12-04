@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import sys
 from pathlib import Path
 
 from .config import get_data_dir, load_config, save_config
@@ -13,7 +12,7 @@ from .git_ops import git_add_commit, git_init
 def _bootstrap_setup() -> str | None:
     """Run the setup TUI and return the chosen data_dir, or None if cancelled."""
     from .screens.setup import SetupScreen
-    from textual.app import App, ComposeResult
+    from textual.app import App
 
     chosen: list[str] = []
 

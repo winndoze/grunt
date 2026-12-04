@@ -8,9 +8,8 @@ from pathlib import Path
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.widgets import Footer, Header, Label, ListView, TabbedContent, TabPane
-from textual.containers import Horizontal
 
-from .config import get_data_dir, save_config
+from .config import save_config
 from .git_ops import git_add_commit, git_init, git_mv_commit, git_push
 from .models import Item, Memo, Todo
 from .screens.edit_memo import EditMemoScreen
@@ -306,8 +305,6 @@ class GruntApp(App):
         self.set_focus(self.query_one("#todo-list", ItemList))
         if not new_dir or new_dir == str(self.data_dir):
             return
-        from .config import save_config
-        from .git_ops import git_init
         save_config(new_dir)
         self.data_dir = Path(new_dir).expanduser()
         self.data_dir.mkdir(parents=True, exist_ok=True)

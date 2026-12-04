@@ -5,7 +5,7 @@ from __future__ import annotations
 from textual.app import ComposeResult
 from textual.widgets import ListItem, ListView, Label
 
-from ..models import Item, Todo, Memo
+from ..models import Item, Todo
 
 
 class ItemRow(ListItem):

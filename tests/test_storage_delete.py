@@ -1,7 +1,6 @@
 """Tests for storage.delete_item."""
 
 import pytest
-from pathlib import Path
 from datetime import date
 
 from grunt.models import Memo, Todo

@@ -1,12 +1,10 @@
 """Tests for EditTodoScreen and EditMemoScreen."""
 
-import pytest
 from datetime import date
 
 from grunt.models import Memo, Todo
 from grunt.screens.edit_todo import EditTodoScreen
 from grunt.screens.edit_memo import EditMemoScreen
-from grunt.screens.date_picker import DatePickerScreen
 
 
 # --- Helpers ---
@@ -25,7 +23,6 @@ async def test_edit_todo_new_focuses_title():
     async with _app().run_test(headless=True) as pilot:
         await pilot.app.push_screen(EditTodoScreen())
         await pilot.pause(0.1)
-        from textual.widgets import Input
         focused = pilot.app.focused
         assert getattr(focused, "id", None) == "title-input"
 
@@ -95,7 +92,6 @@ async def test_edit_todo_archive_button_returns_archive_string():
     async with _app().run_test(headless=True) as pilot:
         await pilot.app.push_screen(EditTodoScreen(todo), lambda r: results.append(r))
         await pilot.pause(0.1)
-        from textual.widgets import Button
         await pilot.click("#archive-btn")
         await pilot.pause(0.1)
     assert results == ["archive"]
@@ -230,6 +226,5 @@ async def test_edit_memo_no_archive_button_for_new():
     async with _app().run_test(headless=True) as pilot:
         await pilot.app.push_screen(EditMemoScreen())
         await pilot.pause(0.1)
-        from textual.widgets import Button
         archive_btns = pilot.app.screen.query("#archive-btn")
         assert len(archive_btns) == 0

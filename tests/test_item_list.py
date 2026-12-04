@@ -1,7 +1,6 @@
 """Tests for ItemRow and ItemList widgets."""
 
 import pytest
-from datetime import date
 
 from grunt.models import Memo, Todo
 from grunt.widgets.item_list import ItemList, ItemRow

@@ -2,7 +2,6 @@
 
 import pytest
 from datetime import date
-from pathlib import Path
 
 from grunt.models import Memo, Todo
 from grunt.storage import (

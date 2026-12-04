@@ -1,7 +1,6 @@
 """Integration tests for GruntApp actions and UI behaviour."""
 
 import pytest
-from pathlib import Path
 from datetime import date
 
 from grunt.app import GruntApp

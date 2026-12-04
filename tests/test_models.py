@@ -1,6 +1,5 @@
 """Tests for grunt data models, slugification, and slug uniqueness."""
 
-import pytest
 from grunt.models import Memo, Todo, slugify, unique_slug
 
 
