@@ -212,3 +212,7 @@ CI runs on each push to `master` and on each pull request:
 - a package build, and an install test of that package
 
 Dependabot opens monthly pull requests for dependency updates.
+
+## License
+
+[MIT](LICENSE)
