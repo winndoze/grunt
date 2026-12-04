@@ -21,7 +21,7 @@ grunt = "grunt.main:main"
 
 [project.optional-dependencies]
 test = [
-    "pytest>=8.0",
+    "pytest>=9.2.0",
     "pytest-asyncio>=0.23",
 ]
 lint = [
